@@ -39,7 +39,7 @@ router.put('/:id', async (req, res) => {
   const note = await Note.findOneAndUpdate(
     mine(req),
     { title, content, tags },
-    { new: true, runValidators: true }
+    { returnDocument: 'after', runValidators: true }
   );
   if (!note) return res.status(404).json({ error: 'Không tìm thấy ghi chú' });
   res.json(note);
