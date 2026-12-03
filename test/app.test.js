@@ -11,7 +11,7 @@ test('GET / trả về thông tin máy chủ', async () => {
 
 test('GET /notes không có token bị từ chối', async () => {
   const res = await request(app).get('/notes');
-  assert.strictEqual(res.status, 200);
+  assert.strictEqual(res.status, 401);
 });
 
 test('Đăng nhập với dữ liệu sai kiểu bị từ chối', async () => {
