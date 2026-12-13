@@ -23,3 +23,14 @@ test('Phản hồi có header bảo mật của helmet', async () => {
   const res = await request(app).get('/');
   assert.ok(res.headers['x-content-type-options']);
 });
+
+test('GET /health trả 503 khi chưa kết nối cơ sở dữ liệu', async () => {
+  const res = await request(app).get('/health');
+  assert.strictEqual(res.status, 503);
+  assert.strictEqual(res.body.db, 'down');
+});
+
+test('GET /metrics bị ẩn khi không bật ENABLE_METRICS', async () => {
+  const res = await request(app).get('/metrics');
+  assert.notStrictEqual(res.status, 200);
+});
